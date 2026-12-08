@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORE_XAU — Forex & Gold Market Intelligence</title>
+<meta name="description" content="Understand forex, gold, economic news and market events with clear educational explainers, a weekly calendar and beginner-friendly learning guides.">
+<meta name="robots" content="index,follow">
+<!-- AdSense: after approval, paste the exact site verification/ad code supplied by Google here. Do not invent a publisher ID. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b12;--panel:#101621;--panel2:#0c121c;--line:#202a39;--text:#eef3fa;--muted:#8996a9;--gold:#3f8cff;--green:#35d6a0;--red:#ff737d;--blue:#69b4ff;--purple:#b69aff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c2940 0,transparent 36%),var(--bg);color:var(--text);font:16.5px 'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:#0a0f18eF;backdrop-filter:blur(16px);z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 26px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#64b5ff,#0754d8);display:grid;place-items:center;color:#ffffff;font:700 17px 'Space Grotesk';box-shadow:0 6px 28px #1677ff55}.brand-name{font:700 20px 'Space Grotesk';letter-spacing:-.8px}.brand-name span{color:var(--gold)}.brand-sub{font-size:12px;letter-spacing:2px;color:var(--muted);margin-top:2px}
+.nav-label{font-size:13px;letter-spacing:1.7px;color:#657286;padding:16px 12px 8px}.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#aab5c5;text-decoration:none;margin:3px 0;transition:.2s}.nav:hover,.nav.active{background:#1a2534;color:#fff}.nav.active{box-shadow:inset 2px 0 var(--gold)}.ico{width:18px;text-align:center;color:var(--gold);font-size:17.5px}.side-bottom{position:absolute;bottom:20px;left:16px;right:16px}.helpbox{border:1px solid #273446;border-radius:13px;padding:14px;background:linear-gradient(145deg,#151f2d,#0e1520)}.helpbox b{font:600 15.5px 'Space Grotesk'}.helpbox p{font-size:14px;line-height:1.6;color:var(--muted);margin:7px 0 12px}.tinybtn{border:1px solid #39485d;background:#1b293b;color:#e7edf6;border-radius:8px;padding:7px 10px;font-size:14px}
+main{min-width:0}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#090e17c9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:4}.crumb{color:var(--muted);font-size:15px}.crumb b{color:#eaf0f8;font-weight:600}.topright{display:flex;align-items:center;gap:15px}.clock{font:500 15px 'Space Grotesk';color:#c6d0df}.live{font-size:13px;color:var(--green);border:1px solid #235744;background:#10251f;padding:6px 9px;border-radius:20px}.live i{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:6px;box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}.avatar{width:31px;height:31px;border-radius:50%;background:#28364b;display:grid;place-items:center;color:var(--gold);font-weight:700}
+.content{max-width:1580px;margin:auto;padding:30px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px;animation:rise .55s both}.eyebrow{color:var(--gold);font-size:13px;letter-spacing:2px;font-weight:700}.welcome h1{font:600 clamp(25px,3vw,34px) 'Space Grotesk';letter-spacing:-1.4px;margin:7px 0 5px}.welcome p{margin:0;color:var(--muted);font-size:15.5px}.datechip{border:1px solid var(--line);background:#111a27;padding:9px 13px;border-radius:10px;color:#b9c5d5;font-size:14px;white-space:nowrap}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(145deg,#121b29,#0d141f);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0;box-shadow:0 8px 28px #00000012;transition:transform .22s,border-color .22s}.card:hover{transform:translateY(-2px);border-color:#39475a}.metric{animation:rise .55s both}.metric:nth-child(2){animation-delay:.07s}.metric:nth-child(3){animation-delay:.14s}.metric:nth-child(4){animation-delay:.21s}.metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}.symbol{display:flex;align-items:center;gap:8px}.coin{width:27px;height:27px;border-radius:9px;background:#10294a;color:var(--gold);display:grid;place-items:center;font-weight:700}.coin.blue{background:#1a2b46;color:var(--blue)}.coin.green{background:#15352d;color:var(--green)}.coin.purple{background:#2c2440;color:var(--purple)}.metric-value{font:600 24px 'Space Grotesk';margin:15px 0 5px;letter-spacing:-.6px}.metric-foot{font-size:13px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.tag{font-size:12px;padding:4px 7px;border-radius:6px;background:#17283a;color:#a8c8ff}.section{margin-top:17px}.layout-main{display:grid;grid-template-columns:1.45fr 1fr;gap:15px}.layout-equal{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.card-title h2{font:600 17.5px 'Space Grotesk';margin:0}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}.chart-wrap{height:220px;position:relative;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#0e1927aa,transparent)}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-grid{stroke:#263344;stroke-width:1;stroke-dasharray:3 5}.chart-line{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 6px #e8bd6955)}.chart-area{fill:url(#area)}.chart-label{fill:#78869a;font-size:13px}.chart-note{position:absolute;top:12px;left:12px;background:#152132d9;border:1px solid #2a3b50;padding:7px 9px;border-radius:8px;font-size:13px;color:#cbd5e2}.chart-legend{display:flex;gap:15px;margin-top:12px;font-size:13px;color:var(--muted)}.dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:5px}
+.feed{display:flex;flex-direction:column}.feed-item{padding:12px 0;border-bottom:1px solid #202a37;display:grid;grid-template-columns:36px 1fr;gap:10px}.feed-item:last-child{border:0;padding-bottom:0}.feed-icon{width:34px;height:34px;border-radius:10px;background:#1c2b3e;display:grid;place-items:center;color:var(--blue)}.feed-icon.gold{background:#10294a;color:var(--gold)}.feed-icon.red{background:#351f27;color:var(--red)}.feed-icon.green{background:#16352d;color:var(--green)}.feed-title{font-size:15px;line-height:1.45;color:#e1e8f1}.feed-meta{font-size:13px;color:var(--muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}.badge{font-size:12px;padding:3px 6px;border-radius:5px;background:#18283a;color:#a9c8fa}.badge.high{background:#39242a;color:#ff9aa1}.badge.medium{background:#382f1e;color:#eac77f}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:11px 7px;border-bottom:1px solid #202a37;font-size:14px;white-space:nowrap}.table th{color:#77869b;font-weight:500}.table tr:last-child td{border-bottom:0}.status{display:inline-flex;align-items:center;gap:5px}.status:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}.status.wait:before{background:var(--gold)}
+.event-time{font:500 14px 'Space Grotesk';color:#c5d1e0}.impact{font-size:12px;padding:4px 7px;border-radius:5px;background:#39242a;color:#ff9aa1}.impact.med{background:#382f1e;color:#eac77f}
+.notice{margin-top:15px;border:1px solid #244b7b;background:#0b192b;border-radius:10px;padding:11px 13px;color:#d6c49d;font-size:13px;line-height:1.6}
+.bottomline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#657286;font-size:13px;padding:24px 2px 8px}
+.pillbtn{border:1px solid #34445a;background:#172335;color:#dce6f2;padding:7px 10px;border-radius:8px;font-size:13px}.pillbtn:hover{border-color:var(--gold);color:var(--gold)}
+.demo{font-size:12px;color:var(--gold);border:1px solid #66512d;background:#241f16;padding:4px 7px;border-radius:5px;letter-spacing:.6px}
+.mobile-menu{display:none;background:none;border:0;color:#fff;font-size:20px}
+.toast{position:fixed;right:22px;bottom:22px;background:#172638;border:1px solid #3b4d64;padding:12px 16px;border-radius:10px;color:#eaf1fa;font-size:15px;box-shadow:0 12px 35px #0008;transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s;z-index:20}.toast.show{transform:translateY(0);opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--green)}}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,1fr)}.layout-main{grid-template-columns:1fr}.sidebar{width:220px}.app{grid-template-columns:220px 1fr}}
+@media(max-width:760px){.app{display:block}.sidebar{position:fixed;left:-260px;width:245px;transition:left .25s;box-shadow:15px 0 45px #0008}.sidebar.open{left:0}.mobile-menu{display:block}.topbar{padding:0 16px}.content{padding:22px 15px}.clock{display:none}.welcome{align-items:flex-start;flex-direction:column}.layout-equal{grid-template-columns:1fr}.datechip{white-space:normal}}
+@media(max-width:470px){.grid4{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.metric-value{font-size:19px}.metric-head{font-size:13px}.topright{gap:8px}.live{font-size:0}.live i{margin:0}.table th,.table td{padding:9px 4px;font-size:13px}}
+
+/* FORE_XAU — Step 1: premium black + electric-blue visual theme */
+body{
+ background:
+ radial-gradient(ellipse at 82% -12%,rgba(20,91,190,.30) 0,transparent 38%),
+ radial-gradient(ellipse at 8% 18%,rgba(9,49,105,.16) 0,transparent 34%),
+ #05070d;
+}
+.sidebar{background:rgba(5,9,16,.94);border-right-color:#17263b}
+.topbar{background:rgba(5,9,16,.88);border-bottom-color:#17263b}
+.brand-name span{color:#4d9cff}
+.nav:hover,.nav.active{background:linear-gradient(90deg,rgba(28,100,190,.22),rgba(15,32,55,.62))}
+.nav.active{box-shadow:inset 2px 0 #398cff}
+.card{background:linear-gradient(145deg,rgba(15,26,43,.98),rgba(8,14,24,.98));border-color:#1b2b42}
+.card:hover{border-color:#3269a5;box-shadow:0 12px 34px rgba(0,65,150,.13)}
+.helpbox{border-color:#1e3c61;background:linear-gradient(145deg,#10223a,#091321)}
+.tinybtn,.pillbtn{border-color:#28517f;background:#10223a}
+.pillbtn:hover{border-color:#69b4ff;color:#8fc6ff}
+.chart-wrap{background:linear-gradient(180deg,rgba(17,55,98,.28),transparent)}
+.chart-grid{stroke:#1c2d43}
+.chart-line{filter:drop-shadow(0 0 7px rgba(54,139,255,.45))}
+.demo{color:#80baff;border-color:#285b94;background:#0c1d34}
+.tag,.badge{background:#102744;color:#9acaff}
+.notice{border-color:#244b7b;background:#0b192b;color:#b7d2f2}
+.avatar{background:#102b4d;color:#9bcaff}
+
+
+.news-tools{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.news-search{width:100%;border:1px solid #24405f;background:#080f1b;color:var(--text);border-radius:9px;padding:11px 12px;outline:none;font:15px 'DM Sans',sans-serif}
+.news-search:focus{border-color:#438fe8;box-shadow:0 0 0 3px #2879d522}
+.news-filters{display:flex;gap:7px;flex-wrap:wrap}
+.news-filter{border:1px solid #203a58;background:#0b1726;color:#a9bad0;border-radius:20px;padding:6px 10px;font-size:13px}
+.news-filter.active,.news-filter:hover{background:#12345b;border-color:#347bc4;color:#d8eaff}
+.news-status{display:flex;align-items:center;gap:8px;font-size:13px;color:#8fa3bd;margin:2px 0 7px}
+.news-pulse{width:7px;height:7px;border-radius:50%;background:#3bd5a0;box-shadow:0 0 9px #3bd5a088}
+.news-item{padding:12px 0;border-bottom:1px solid #1d2c40;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.news-item:last-child{border-bottom:0}
+.news-item-icon{width:28px;height:28px;border-radius:8px;background:#102b4b;color:#79baff;display:grid;place-items:center;font-size:15.5px}
+.news-item-title{font-size:15px;line-height:1.5;color:#e4edf8;text-decoration:none}
+.news-item-title:hover{color:#8fc6ff}
+.news-item-meta{font-size:13px;color:#8396ad;margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
+.news-source{color:#8fc1fa}
+.news-empty{padding:18px 4px;color:#9aaac0;font-size:14px;line-height:1.6}
+.news-note{margin-top:12px}
+@media(max-width:680px){.news-filters{gap:5px}.news-filter{padding:6px 8px}}
+
+
+.lab-controls{display:grid;grid-template-columns:1fr auto;gap:9px;margin:12px 0}
+.lab-select{min-width:0;border:1px solid #24405f;background:#080f1b;color:var(--text);border-radius:9px;padding:11px;font:15px 'DM Sans',sans-serif}
+.lab-output{padding:14px;border:1px solid #244b7b;background:#0b192b;border-radius:10px;color:#c5d8ef;font-size:15px;line-height:1.7;min-height:92px}
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.source-chip{border:1px solid #203a58;background:#0b1726;border-radius:9px;padding:10px;color:#a9bad0;font-size:14px}
+.source-chip b{display:block;color:#e1edfb;margin-bottom:4px}
+@media(max-width:680px){.lab-controls{grid-template-columns:1fr}.source-grid{grid-template-columns:1fr}}
+
+
+.x-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.x-timeline{min-height:220px;max-height:620px;overflow:auto;border:1px solid #1e3047;border-radius:12px;background:#080f19;padding:8px}
+.x-timeline iframe{max-width:100%!important}
+.other-x-sources{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.other-x-sources a{font-size:13px;color:#8fc6ff;text-decoration:none}.other-x-sources a:hover{text-decoration:underline}
+
+/* ===== STEP 6 — premium motion layer (additive; every original rule above is kept) ===== */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.aurora i:nth-child(1){width:520px;height:520px;background:#1560d4;opacity:.38;top:-170px;right:-90px;animation:orb1 20s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:420px;height:420px;background:#0aa08a;opacity:.16;bottom:-150px;left:22%;animation:orb2 26s ease-in-out infinite alternate}
+@keyframes orb1{to{transform:translate(-140px,170px) scale(1.18)}}@keyframes orb2{to{transform:translate(170px,-130px) scale(1.22)}}
+.app{position:relative;z-index:1}
+#progress{position:fixed;top:0;left:0;width:100%;height:2px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#398cff,#7fd6ff,#35d6a0);box-shadow:0 0 12px #398cff;z-index:60}
+#intro{position:fixed;inset:0;z-index:100;background:#05070d;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .mark{display:flex;align-items:center;gap:14px;font:700 34px 'Space Grotesk';letter-spacing:-1px}
+#intro .mark b{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#64b5ff,#0754d8);display:grid;place-items:center;font-size:26px;box-shadow:0 10px 50px #1677ff88;animation:ipop .9s cubic-bezier(.2,.9,.3,1.25) both}
+#intro .mark span{animation:ifade .8s .25s both}#intro .mark em{color:#4d9cff;font-style:normal}
+#intro .ld{position:absolute;top:calc(50% + 62px);width:170px;height:2px;border-radius:2px;background:#13213a;overflow:hidden}
+#intro .ld::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#4d9cff,transparent);animation:ild 1s linear infinite}
+@keyframes ipop{from{opacity:0;transform:scale(.4) rotate(-14deg)}}@keyframes ifade{from{opacity:0;transform:translateX(-14px)}}@keyframes ild{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+body:not(.ready) .sidebar,body:not(.ready) .topbar{opacity:0}
+body.ready .sidebar{animation:slideR .9s cubic-bezier(.2,.8,.2,1) both}
+body.ready .topbar{animation:slideD .8s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slideR{from{opacity:0;transform:translateX(-40px)}}@keyframes slideD{from{opacity:0;transform:translateY(-24px)}}
+.welcome{opacity:0;animation:none}body.ready .welcome{animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.welcome h1{font:400 clamp(32px,4.2vw,50px)/1.05 'Instrument Serif',serif;letter-spacing:-.5px;background:linear-gradient(100deg,#fff 20%,#8fc6ff 45%,#fff 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.rv{opacity:0;transform:translateY(38px) scale(.985);filter:blur(6px);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1),filter .85s,border-color .22s,box-shadow .22s;transition-delay:var(--d,0s)}
+.rv.up{transform:translateY(-38px) scale(.985)}
+.rv.in{opacity:1;transform:none;filter:none}
+.metric.rv{animation:none}.card.rv.in:hover{transform:translateY(-3px);transition-delay:0s}
+.card{position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(77,156,255,.14),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}
+.nav{transition:background .25s,color .25s,transform .25s,box-shadow .25s}.nav:hover{transform:translateX(4px)}.nav.active .ico{text-shadow:0 0 12px #4d9cff}
+.pillbtn,.tinybtn,.news-filter{transition:transform .18s,border-color .2s,color .2s,box-shadow .2s,background .2s}
+.pillbtn:hover,.tinybtn:hover{transform:translateY(-1px);box-shadow:0 8px 22px #1d6fe433}.pillbtn:active,.tinybtn:active,.news-filter:active{transform:scale(.95)}
+.news-item,.feed-item{animation:npop .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes npop{from{opacity:0;transform:translateX(-16px)}}
+.news-item:hover .news-item-icon{transform:rotate(45deg);background:#16407a}.news-item-icon{transition:transform .3s,background .3s}
+.news-item.fresh{background:linear-gradient(90deg,#35d6a01f,transparent 70%);border-radius:8px}
+.news-item.fresh .news-item-meta::after{content:"NEW";font-size:12px;font-weight:700;color:#05070d;background:#35d6a0;padding:1px 6px;border-radius:4px;animation:blink 1.3s 4}
+@keyframes blink{50%{opacity:.3}}
+.tape{height:46px;border-bottom:1px solid #17263b;overflow:hidden;position:relative;z-index:3}
+.metric-value.sess{font-size:18px;line-height:1.3}
+@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important;filter:none!important}#intro{display:none}.welcome,.sidebar,.topbar{opacity:1!important}.welcome h1{color:#fff;-webkit-text-fill-color:#fff}}
+
+/* ===== STEP 7 — AI desk, X live, candle alerts, classic motion ===== */
+.logo{animation:flt 4s ease-in-out infinite}@keyframes flt{50%{transform:translateY(-4px) rotate(-3deg)}}
+.tw::after{content:"\258D";color:#4d9cff;margin-left:2px;animation:blink 1s steps(2) infinite}
+button{position:relative;overflow:hidden}.rip{position:absolute;border-radius:50%;background:#8fc6ff55;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}@keyframes rip{to{transform:scale(3.2);opacity:0}}
+.news-empty.sk{height:84px;color:transparent;border-radius:10px;background:linear-gradient(90deg,#0b1726 25%,#16294266 37%,#0b1726 63%);background-size:400% 100%;animation:shm 1.4s ease infinite}@keyframes shm{to{background-position:-100% 0}}
+.news-item.old{animation:none}
+.aibtn{border:1px solid #28517f;background:#0e2038;color:#8fc6ff;border-radius:6px;font-size:12px;padding:2px 8px}.aibtn:hover{background:#16407a}
+.aiout{grid-column:2;margin-top:8px;padding:10px 12px;border:1px solid #244b7b;border-left:3px solid #4d9cff;background:#0b192b;border-radius:8px;color:#c5d8ef;font-size:14px;line-height:1.65;white-space:pre-wrap;animation:rise .45s both}
+.aiout.load::after{content:"...";animation:blink 1s steps(2) infinite}
+.xlive{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;max-height:300px;overflow:auto}
+.xpost{border:1px solid #1e3047;background:#0a1320;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.55;animation:npop .6s both}.xpost.fresh{border-color:#35d6a0;box-shadow:0 0 18px #35d6a033}
+.xpost b{color:#8fc6ff}.xpost small{color:#8396ad;margin-left:6px}.xpost a{color:#e4edf8;text-decoration:none}
+.alerts{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.alert{border:1px solid #6b3a44;background:#2a161c;border-radius:9px;padding:9px 11px;font-size:14px;line-height:1.55;color:#ffd0d4;animation:npop .6s both}.alert a{color:#8fc6ff}
+
+/* ===== STEP 8 — pro chart, own quotes/calendar, social feed, brief ===== */
+.pc{height:430px;border:1px solid #1e3047;border-radius:12px;overflow:hidden;background:#070d17}
+.chart-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.chart-ctl .lab-select{padding:8px 10px}
+.calbox{max-height:470px;overflow:auto;border:1px solid #1e3047;border-radius:12px;background:#080f19}
+.ev{display:grid;grid-template-columns:104px 38px 1fr;gap:8px;padding:10px 12px;border-bottom:1px solid #162538;font-size:14px;align-items:start;animation:npop .5s both}.ev:last-child{border:0}.ev.past{opacity:.45}.ev small{display:block;color:#8396ad;margin-top:2px}.cd{color:#8fc6ff}
+.imp{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#8396ad}.imp.High{background:#ff737d}.imp.Medium{background:#f0a24a}.imp.Low{background:#e7d36a}
+.wlt{width:100%;border-collapse:collapse;font-size:15px}.wlt td{padding:11px 12px;border-bottom:1px solid #162538}.wlt tr[data-s]{cursor:pointer;transition:background .2s}.wlt tr[data-s]:hover{background:#10223a}.wlt td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.marq{display:flex;gap:38px;white-space:nowrap;width:max-content;animation:mq 55s linear infinite;padding:13px 0;font-size:15px}.tape:hover .marq{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}.tk b{color:#cfe0f5;margin-right:6px}.tk i{font-style:normal}
+.fu{animation:flu 1s}.fd{animation:fld 1s}@keyframes flu{from{background:#35d6a044}}@keyframes fld{from{background:#ff737d44}}
+.xlive{max-height:420px}
+#brief{position:fixed;inset:0;z-index:90;background:#02050acc;backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:.35s}#brief.open{opacity:1;visibility:visible}
+.bp{position:relative;width:min(720px,100%);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#0f1c30,#08101c);border:1px solid #28517f;border-radius:16px;padding:24px;transform:translateY(24px) scale(.97);transition:.4s cubic-bezier(.2,.8,.2,1)}#brief.open .bp{transform:none}
+.bp h2{font:400 34px 'Instrument Serif',serif;margin:0}.bp h3{font:600 15.5px 'Space Grotesk';margin:20px 0 8px;color:#8fc6ff}.bx{position:absolute;right:14px;top:10px;background:none;border:0;color:#9fb4cf;font-size:26px}
+.bp a{color:#e4edf8;text-decoration:none;font-size:15px;line-height:1.6;display:block;padding:5px 0;border-bottom:1px solid #162538}.bp a:hover{color:#8fc6ff}.bp p{font-size:15px;line-height:1.65;color:#b7c8de;margin:0 0 8px}.bp p b{color:#e4edf8}
+.srvbar{position:fixed;bottom:0;left:0;right:0;z-index:70;background:#2a1d0c;border-top:1px solid #7a5a1f;color:#ffd9a0;padding:9px 44px 9px 16px;font-size:15px}.srvbar button{position:absolute;right:10px;top:3px;background:none;border:0;color:#ffd9a0;font-size:20px}
+
+
+/* ===== STEP 9 — separate pages + AI on every page ===== */
+[hidden]{display:none!important}
+.view{display:none}.view.active{display:block;animation:viewin .55s cubic-bezier(.2,.8,.2,1)}@keyframes viewin{from{opacity:0;transform:translateY(16px)}}
+.pghead{margin-bottom:18px}.pgtitle{font:400 clamp(30px,3.4vw,44px)/1.05 'Instrument Serif',serif;margin:4px 0 8px;letter-spacing:-.5px}.pgdesc{color:#9fb0c6;font-size:15px;margin:0;max-width:780px;line-height:1.7}.pgdesc b{color:#cfe0f5}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:16px;align-items:start}.split>.ai-card{position:sticky;top:88px}.stack{display:flex;flex-direction:column;gap:16px}
+.tips{display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 20px}.tips span{font-size:14px;color:#b9cbe2;border:1px solid #213a58;background:#0b1829;border-radius:999px;padding:6px 12px}.tips b{color:#8fc6ff;margin-right:6px}
+.ai-card{display:flex;flex-direction:column;height:min(680px,calc(100vh - 110px));min-height:460px;padding:0;overflow:hidden}
+.ai-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:16px 16px 8px}.ai-head h2{margin:0;font:400 26px 'Instrument Serif',serif}.ai-head .small{margin-top:3px;line-height:1.5}
+.ai-st{font-size:13px;color:#8fa3bd;white-space:nowrap}.ai-st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#657286;margin-right:6px}.ai-st.ok i{background:#35d6a0;box-shadow:0 0 8px #35d6a099}
+.ai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}.ai-chips button{border:1px solid #234469;background:#0b1829;color:#b8d2f1;border-radius:999px;padding:6px 11px;font-size:13.5px;text-align:left;transition:.2s}.ai-chips button:hover{border-color:#69b4ff;color:#fff;transform:translateY(-1px)}
+.ai-log{flex:1;overflow:auto;padding:6px 16px 12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.7;animation:rise .4s both;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:#15427a;color:#eaf3ff;border-bottom-right-radius:4px}.msg.b{align-self:flex-start;background:#0c1b2e;border:1px solid #1e3a5c;color:#d5e3f5;border-bottom-left-radius:4px}
+.msg.b b{color:#fff}.msg.b ul{margin:6px 0;padding-left:18px}.msg.b li{margin:3px 0}.msg.b p{margin:0 0 7px}.msg.b p:last-child{margin:0}
+.msg .src{margin-top:8px;padding-top:7px;border-top:1px solid #1e3a5c;font-size:13px;color:#8fa3bd}.msg .src a{color:#8fc6ff;margin-right:9px}
+.dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#69b4ff;animation:dot 1.1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}@keyframes dot{40%{transform:translateY(-5px);opacity:.4}}
+.ai-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #1b2b42;background:#08111d}
+.ai-form textarea{flex:1;resize:none;max-height:110px;border:1px solid #24405f;background:#080f1b;color:var(--text);border-radius:10px;padding:10px 12px;font:15px 'DM Sans',sans-serif;outline:none}.ai-form textarea:focus{border-color:#438fe8;box-shadow:0 0 0 3px #2879d522}
+.ai-form button{border:0;border-radius:10px;padding:0 16px;background:linear-gradient(135deg,#3f8cff,#1a5fd0);color:#fff;font-weight:600;font-size:15px}.ai-form button:disabled{opacity:.5}
+.ai-foot{padding:0 16px 10px;font-size:12.5px;color:#6f8099;background:#08111d;line-height:1.5}
+.mini a{display:block;color:#e0eaf7;text-decoration:none;font-size:15px;line-height:1.55;padding:9px 0;border-bottom:1px solid #1a2b41}.mini a:last-child{border:0}.mini a:hover{color:#8fc6ff}.mini small{display:block;color:#7f93ab;font-size:13px;margin-top:2px}
+.hu{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid #1a2b41;font-size:15px;line-height:1.6;color:#d0deef}.hu:last-child{border:0}.hu i{font-style:normal;font-size:17px}.hu small{color:#8396ad;display:block;margin-top:2px}
+.calday{position:sticky;top:0;z-index:1;background:#0b1626;color:#8fc6ff;font:600 14px 'Space Grotesk';padding:8px 12px;border-bottom:1px solid #162538}.ev .aibtn{margin-top:6px}
+.xcols{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}.xcol{flex:0 0 330px;border:1px solid #1e3047;border-radius:12px;background:#080f19;overflow:hidden}.xcol h4{margin:0;padding:10px 12px;font:600 15px 'Space Grotesk';border-bottom:1px solid #162538;color:#8fc6ff}
+.keybox{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:#02050acc;backdrop-filter:blur(8px);padding:16px}.kb{width:min(520px,100%);background:linear-gradient(145deg,#0f1c30,#08101c);border:1px solid #28517f;border-radius:16px;padding:22px}.kb h3{margin:0 0 8px;font:400 28px 'Instrument Serif',serif}.kb ol{margin:8px 0 12px;padding-left:18px;font-size:15px;line-height:1.8;color:#b9cbe2}.kb a{color:#8fc6ff}.kb input{width:100%;border:1px solid #24405f;background:#080f1b;color:#fff;border-radius:9px;padding:11px;font:15px 'DM Sans'}.kb .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.kb .small{margin-top:10px;line-height:1.6}
+#moodCard{cursor:pointer}
+@media(max-width:1100px){.split{grid-template-columns:1fr}.split>.ai-card{position:static}}
+/* ===== STEP 10 — bigger text, glowing popups, key wizard ===== */
+.zoomctl{display:flex;align-items:center;gap:6px;border:1px solid #234469;background:#0b1829;border-radius:999px;padding:4px 6px}.zoomctl button{border:0;background:#12294a;color:#cfe3ff;border-radius:999px;min-width:36px;height:32px;font-weight:700;font-size:15px}.zoomctl button:hover{background:#1c4585}.zoomctl span{font-size:13px;color:#8fa3bd;min-width:44px;text-align:center}
+@keyframes popIn{0%{opacity:0;transform:translateY(28px) scale(.9);filter:blur(10px)}60%{opacity:1;transform:translateY(-5px) scale(1.012);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 1px rgba(120,190,255,.45),0 30px 90px rgba(8,50,150,.6),0 0 70px rgba(60,140,255,.28),inset 0 0 70px rgba(70,150,255,.20)}50%{box-shadow:0 0 0 1px rgba(150,210,255,.75),0 30px 100px rgba(10,70,190,.75),0 0 120px rgba(80,160,255,.45),inset 0 0 100px rgba(90,170,255,.34)}}
+@keyframes fadeIn{from{opacity:0}}@keyframes lamp{from{opacity:.95;transform:translateX(-50%) scale(1)}to{opacity:.5;transform:translateX(-50%) scale(1.3)}}@keyframes badge{50%{box-shadow:0 0 64px rgba(130,200,255,.95),inset 0 0 22px rgba(255,255,255,.5)}}
+.keybox{background:radial-gradient(60% 55% at 50% 42%,rgba(40,110,255,.30),transparent 72%),rgba(2,6,16,.84)!important;backdrop-filter:blur(10px)}.keybox:not([hidden]){animation:fadeIn .35s ease both}
+.kb{position:relative;width:min(660px,100%);max-height:92vh;overflow-y:auto;padding:32px 32px 26px;border-radius:24px;border:1px solid rgba(140,200,255,.55);color:#e8f1ff;
+ background:radial-gradient(120% 60% at 50% -8%,rgba(90,170,255,.40),transparent 62%),radial-gradient(80% 50% at 50% 118%,rgba(40,110,255,.24),transparent 70%),linear-gradient(160deg,#112a52,#0a1736 55%,#071125);
+ animation:popIn .65s cubic-bezier(.2,.9,.3,1.12) both,glowPulse 4.2s ease-in-out .65s infinite}
+.kb::before{content:"";position:absolute;left:50%;top:-90px;width:380px;height:210px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(130,200,255,.6),transparent);filter:blur(22px);pointer-events:none;animation:lamp 5s ease-in-out infinite alternate}
+.kb>*{position:relative}.kb h3{margin:8px 0 4px;font:400 40px/1.1 'Instrument Serif',serif;text-shadow:0 0 30px rgba(110,180,255,.6)}
+.kbbadge{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#74b9ff,#1b66e0);box-shadow:0 0 42px rgba(90,170,255,.75),inset 0 0 18px rgba(255,255,255,.35);animation:badge 3s ease-in-out infinite}
+.kbsub{margin:0 0 16px;font-size:17px;color:#c4d9f5}
+.kbsteps{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:14px}.kbsteps li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;font-size:16px;line-height:1.65;color:#d9e8fc}
+.kbsteps li>span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:rgba(70,150,255,.22);border:1px solid rgba(140,200,255,.65);box-shadow:0 0 20px rgba(80,160,255,.45)}
+.kbsteps .pillbtn{margin-top:8px;display:inline-block;text-decoration:none;font-size:15.5px;padding:10px 18px}
+.kbrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}.kbrow .pillbtn{font-size:15.5px;padding:11px 18px}
+.kb input{flex:1;min-width:230px;border:1px solid rgba(140,200,255,.5);background:rgba(4,12,30,.78);color:#fff;border-radius:12px;padding:15px;font:16.5px 'DM Sans',sans-serif;outline:none;box-shadow:inset 0 0 26px rgba(60,140,255,.16)}.kb input:focus{border-color:#8fd0ff;box-shadow:0 0 0 3px rgba(90,170,255,.3),inset 0 0 26px rgba(60,140,255,.26)}
+.kbspeed{margin-top:16px;font-size:16px;color:#c4d9f5}.kbspeed .kbrow{margin-top:8px}.kbspeed button{border:1px solid rgba(140,200,255,.45);background:rgba(10,30,70,.7);color:#d5e6fb;border-radius:999px;padding:10px 16px;font-size:15px;transition:.2s}.kbspeed button.active{background:linear-gradient(135deg,#3f8cff,#1a5fd0);color:#fff;border-color:#8fd0ff;box-shadow:0 0 24px rgba(80,160,255,.6)}
+.kbchecks{margin-top:14px;display:flex;flex-direction:column;gap:8px}.ks{display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:15.5px;line-height:1.55;padding:11px 13px;border-radius:12px;border:1px solid #234469;background:rgba(8,20,44,.72);animation:rise .4s both}
+.ks i{font-style:normal;font-weight:700}.ks.ok{border-color:#2fbf8f;color:#c8ffe9}.ks.ok i{color:#35d6a0}.ks.bad{border-color:#e0565f;color:#ffd5d8;background:rgba(60,14,22,.6)}.ks.bad i{color:#ff737d}.ks.warn{border-color:#d9a23a;color:#ffe8b5}.ks.run i{animation:blink 1s steps(2) infinite}
+#kbMsg{margin-top:12px;font-size:16px;line-height:1.6}#kbMsg.good{color:#8dffd2}
+.kbnote{margin-top:18px;padding:13px 15px;border-radius:12px;border:1px solid rgba(140,200,255,.3);background:rgba(40,100,220,.13);font-size:14.5px;line-height:1.7;color:#bcd0ea}.kbnote b{color:#fff}
+.kbx{position:absolute!important;right:16px;top:14px;border:0;background:rgba(255,255,255,.09);color:#dbeafe;width:38px;height:38px;border-radius:50%;font-size:23px;z-index:2}.kbx:hover{background:rgba(255,255,255,.2)}
+#aiKeyBtn.pulse{animation:btnglow 2s ease-in-out infinite}@keyframes btnglow{50%{box-shadow:0 0 0 4px rgba(80,160,255,.25),0 0 28px rgba(80,160,255,.75)}}
+.msg .mdl{margin-top:6px;font-size:13px;color:#7f93ab}
+.toast{right:50%!important;bottom:30px!important;max-width:min(600px,92vw);padding:17px 22px!important;font-size:16px!important;line-height:1.55;color:#eaf4ff!important;border:1px solid rgba(150,205,255,.65)!important;border-radius:18px!important;
+ background:radial-gradient(120% 150% at 50% -25%,rgba(100,180,255,.42),transparent 62%),linear-gradient(160deg,#112a52,#0a1736)!important;
+ box-shadow:0 0 0 1px rgba(120,190,255,.25),0 20px 60px rgba(8,50,150,.6),0 0 54px rgba(70,150,255,.38),inset 0 0 44px rgba(80,160,255,.22)!important;
+ transform:translate(50%,26px) scale(.94)!important;transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.3,1.2)!important}
+.toast.show{transform:translate(50%,0) scale(1)!important}
+
+/* ===== STEP 10b — popup scrolling, zoom-safe heights ===== */
+.keybox:not([hidden]){display:flex;overflow-y:auto;padding:22px 16px}.kb{margin:auto;max-height:none;overflow:visible}
+.pillbtn.primary{background:linear-gradient(135deg,#3f8cff,#1a5fd0);color:#fff;border-color:#8fd0ff;font-weight:600;box-shadow:0 0 26px rgba(80,160,255,.55)}.pillbtn.primary:disabled{opacity:.6}
+.sidebar{height:calc(100vh/var(--z,1))!important;min-height:calc(100vh/var(--z,1))}
+.ai-card{height:min(680px,calc((100vh - 110px)/var(--z,1)))}
+.brand-sub{letter-spacing:.7px!important}
+
+.bottomline a{color:#8fc6ff;text-decoration:none;margin:0 3px}.bottomline a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="intro"><div class="mark"><b>F</b><span>FORE<em>_XAU</em></span></div><div class="ld"></div></div>
+<div id="progress"></div><div class="aurora"><i></i><i></i></div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">F</div><div><div class="brand-name">FORE<span>_XAU</span></div><div class="brand-sub">MARKET INTELLIGENCE</div></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <a class="nav active" href="#overview" data-view="overview"><span class="ico">▦</span> Overview</a>
+ <a class="nav" href="#news" data-view="news"><span class="ico">◉</span> Live News</a>
+ <a class="nav" href="#social" data-view="social"><span class="ico">𝕏</span> Social Pulse</a>
+ <a class="nav" href="#calendar" data-view="calendar"><span class="ico">▣</span> Economic Calendar</a>
+ <div class="side-bottom"><div class="helpbox" id="aiBox"><b>✦ AI assistant</b><p id="aiBoxTxt">Checking…</p><button class="tinybtn" id="aiKeyBtn" type="button">Connect AI ↗</button></div></div>
+</aside>
+<main>
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="crumb">Workspace&nbsp; / &nbsp;<b>Overview</b></div></div><div class="topright"><span class="clock" id="clock">PKT --:--:--</span><div class="zoomctl" title="Text size"><button id="zMinus" type="button" aria-label="Smaller text">A−</button><span id="zVal">100%</span><button id="zPlus" type="button" aria-label="Bigger text">A+</button></div><span class="live"><i></i> LIVE BETA</span><div class="avatar">F</div></div></header>
+ <div class="content">
+  <section class="view active" id="view-overview">
+   <div class="welcome"><div><div class="eyebrow">YOUR GLOBAL MARKET DESK</div><h1>Good evening. Stay ahead of the move.</h1><p>News, bank holidays and big events for forex, gold and US stocks — explained in simple words by AI.</p></div><div class="datechip" id="today">Pakistan Standard Time · UTC+5</div></div>
+   <div class="tips"><span><b>1</b>Check today’s heads-up below</span><span><b>2</b>Read Live News and Social Pulse</span><span><b>3</b>Ask the AI anything, in your own words</span></div>
+   <div class="grid4">
+    <div class="card metric"><div class="metric-head"><span class="symbol"><span class="coin blue">!</span> Next big event</span><span class="small">CALENDAR</span></div><div class="metric-value sess" id="mvEvent">—</div><div class="metric-foot" id="mfEvent">Loading calendar…</div></div>
+    <div class="card metric"><div class="metric-head"><span class="symbol"><span class="coin green">B</span> Bank holidays</span><span class="small">MAJOR MARKETS</span></div><div class="metric-value sess" id="mvHol">Checking…</div><div class="metric-foot" id="mfHol">US · UK · JP · DE · CH · CA · AU · NZ · PK</div></div>
+    <div class="card metric" id="moodCard"><div class="metric-head"><span class="symbol"><span class="coin">✦</span> Market mood</span><span class="small">AI</span></div><div class="metric-value sess">Ask AI</div><div class="metric-foot">Tap for a quick read of today’s market</div></div>
+    <div class="card metric"><div class="metric-head"><span class="symbol"><span class="coin purple">◷</span> Forex session</span><span class="small">GLOBAL</span></div><div class="metric-value sess" id="mvSess">…</div><div class="metric-foot">Approx. session hours (UTC) · not a broker schedule</div></div>
+   </div>
+   <div class="split section" style="margin-top:16px">
+    <section class="card ai-card" id="ai-overview"></section>
+    <div class="stack">
+     <section class="card"><div class="card-title"><div><h2>Today’s heads-up</h2><div class="small" style="margin-top:4px">Bank holidays, big events and sessions</div></div></div><div id="ovHeads"></div></section>
+     <section class="card"><div class="card-title"><div><h2>Top headlines</h2><div class="small" style="margin-top:4px">Latest from the news feed</div></div><button class="pillbtn" data-go="news" type="button">All news →</button></div><div class="mini" id="ovNews"><div class="news-empty">Headlines are loading…</div></div></section>
+    </div>
+   </div>
+  </section>
+  <section class="view" id="view-news">
+   <div class="pghead"><div class="eyebrow">LIVE NEWS</div><h2 class="pgtitle">Headlines that move gold &amp; forex</h2><p class="pgdesc">Fresh public headlines from Google News. Pick a topic, search, or press <b>✦ Explain</b> on any headline — the AI on the right explains it in simple words.</p></div>
+   <div class="split"><section class="card" id="newsCard">
+    <div class="card-title">
+     <div><h2>Live market news</h2><div class="small" style="margin-top:4px">Public headlines · Open the publisher's original article</div></div>
+     <button class="pillbtn" id="newsRefresh" type="button">↻ Refresh</button>
+    </div>
+    <div class="news-tools">
+     <input id="newsSearch" class="news-search" type="search" placeholder="Search gold, Fed, inflation, dollar..." aria-label="Search news">
+     <div class="news-filters" role="group" aria-label="News categories">
+      <button class="news-filter active" data-topic="gold" type="button">Gold</button>
+      <button class="news-filter" data-topic="forex" type="button">Forex</button>
+      <button class="news-filter" data-topic="fed" type="button">Fed & Rates</button>
+      <button class="news-filter" data-topic="geo" type="button">Geopolitics</button>
+     </div>
+    </div>
+    <div class="news-status" id="newsStatus" aria-live="polite"><span class="news-pulse"></span> Connecting to public news feed…</div>
+    <div class="feed" id="newsFeed">
+     <div class="news-empty">Loading the latest public headlines…</div>
+    </div>
+    <div class="notice news-note">Headlines are collected from Google News RSS and link to their publishers. This is an information reader, not a trading signal. A headline alone does not prove why a market moved.</div>
+   </section><section class="card ai-card" id="ai-news"></section></div>
+  </section>
+  <section class="view" id="view-social">
+   <div class="pghead"><div class="eyebrow">SOCIAL PULSE · X</div><h2 class="pgtitle">What the market-movers are posting</h2><p class="pgdesc">Pick a topic — Forex, Gold, Fed &amp; macro, US stocks or Trump — and scroll each account’s X timeline. Ask the AI on the right what someone said or what it means.</p></div>
+   <div class="split">
+    <section class="card" id="socialCard">
+     <div class="news-filters" id="xCats" style="margin-bottom:12px"></div>
+     <div class="x-controls"><span class="small" id="xStatus">Loading…</span><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="news-filters" id="xMode"></div><button class="pillbtn" id="xRefresh" type="button">↻ Refresh</button></div></div>
+     <div id="xLive" class="xlive" hidden></div>
+     <div id="xCols" class="xcols"></div>
+     <div class="notice">Timelines are X’s own embedded widgets (X controls loading and delays). The “Live feed” tab needs the official X API token on the server and refreshes about every 15 seconds — not instant push.</div>
+    </section>
+    <section class="card ai-card" id="ai-social"></section>
+   </div>
+  </section>
+  <section class="view" id="view-calendar">
+   <div class="pghead"><div class="eyebrow">ECONOMIC CALENDAR</div><h2 class="pgtitle">This week’s events &amp; bank holidays</h2><p class="pgdesc">Big data releases can move gold and the dollar in seconds. Times are in Pakistan time. Press <b>✦ Explain</b> on any event for a beginner-friendly explanation.</p></div>
+   <div class="split">
+    <section class="card" id="calCard">
+     <div class="card-title"><div><h2>Calendar</h2><div class="small" style="margin-top:4px">Forex Factory public weekly feed</div></div><a class="pillbtn" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open on Forex Factory ↗</a></div>
+     <div class="news-filters" id="calImp" style="margin-bottom:10px"></div>
+     <div id="calBox" class="calbox" style="max-height:640px"><div class="news-empty sk">Loading…</div></div>
+     <div class="notice">Times, forecasts and revisions can change — confirm on the official release page. Informational only.</div>
+    </section>
+    <section class="card ai-card" id="ai-calendar"></section>
+   </div>
+  </section>
+  <div class="bottomline">
+  <span>© FORE_XAU · Forex &amp; Gold Education</span>
+  <span><a href="./learn.html">Learning Centre</a> · <a href="./about.html">About</a> · <a href="./contact.html">Contact</a> · <a href="./privacy-policy.html">Privacy</a> · <a href="./disclaimer.html">Disclaimer</a> · <a href="./terms.html">Terms</a></span>
+  <span>Educational information only · Not financial advice</span>
+</div>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="keybox" id="keybox" hidden><div class="kb" role="dialog" aria-modal="true" aria-labelledby="kbTitle">
+ <button class="kbx" id="kbClose" type="button" aria-label="Close">×</button>
+ <div class="kbbadge">✦</div><h3 id="kbTitle">Turn on the AI</h3>
+ <p class="kbsub">Aapko sirf ek free Google (Gemini) key chahiye. 3 chhote kaam:</p>
+ <ol class="kbsteps">
+  <li><span>1</span><div><b>Google AI Studio kholein</b> aur apne Google account se sign in karein.<br><a class="pillbtn" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Open Google AI Studio ↗</a></div></li>
+  <li><span>2</span><div><b>“Create API key”</b> dabayein. Jo lambi key aaye (<b>AIza…</b> se shuru hoti hai) use <b>Copy</b> karein.</div></li>
+  <li><span>3</span><div><b>Yahan paste karein</b> aur “Test &amp; Save” dabayein.</div></li>
+ </ol>
+ <div class="kbrow"><input id="kbInput" type="password" placeholder="AIza… yahan paste karein" autocomplete="off" spellcheck="false" aria-label="Gemini API key"><button class="pillbtn" id="kbShow" type="button">Show</button><button class="pillbtn" id="kbPaste" type="button">Paste</button></div>
+<div class="kbrow"><button class="pillbtn primary" id="kbSave" type="button">Test &amp; Save</button><button class="pillbtn" id="kbDel" type="button">Remove key</button><button class="pillbtn" id="kbClose2" type="button">Close</button></div>
+  <div class="kbchecks" id="kbSteps"></div><div id="kbMsg"></div>
+  <div class="kbspeed">AI ka andaaz:<div class="kbrow" id="kbSpeed"><button type="button" data-m="fast">⚡ Fast (Flash) — recommended</button><button type="button" data-m="smart">🧠 Smart (Pro) — slower, aksar paid</button></div></div>
+<div class="kbnote"><b>Zaroori:</b> Gemini Pro / Google AI Pro ki <b>subscription</b> aur <b>API key</b> alag cheezein hain — key AI Studio se hi banti hai. Key kisi ko na bhejein aur online upload na karein (Google aisi key band kar deta hai). Ye key sirf aapke is browser me save hoti hai.</div>
+</div></div>
+<script>
+function updateClock(){const d=new Date();const opts={timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true};document.getElementById('clock').textContent='PKT '+new Intl.DateTimeFormat('en-US',opts).format(d);document.getElementById('today').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Karachi',weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(d)+' · Pakistan Standard Time';}
+updateClock();setInterval(updateClock,1000);
+let toastTimer;function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),Math.max(4500,String(msg).length*80))}
+// Live public-news reader. It fetches Google News RSS through a public CORS proxy,
+// parses XML, and renders text safely with DOM APIs (never injects publisher HTML).
+const newsTopics = {
+ gold: 'gold OR XAUUSD OR bullion OR precious metals',
+ forex: 'forex OR foreign exchange OR US dollar OR currency markets',
+ fed: 'Federal Reserve OR Fed rates OR US inflation OR Treasury yields',
+ geo: 'geopolitics OR sanctions OR trade tensions OR Middle East'
+};
+let activeNewsTopic = 'gold';
+let allNewsItems = [];
+let newsTimer = null;
+
+function newsDate(value){
+ const d = new Date(value);
+ if (Number.isNaN(d.getTime())) return 'Date unavailable';
+ return new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Karachi',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(d)+' PKT';
+}
+function setNewsStatus(message, good=true){
+ const status = document.getElementById('newsStatus');
+ status.replaceChildren();
+ const dot = document.createElement('span');
+ dot.className = 'news-pulse';
+ if(!good) dot.style.background = '#ff737d';
+ status.append(dot, document.createTextNode(message));
+}
+function renderNews(items){
+ const box = document.getElementById('newsFeed');
+ const query = document.getElementById('newsSearch').value.trim().toLowerCase();
+ const filtered = items.filter(item => !query || (item.title+' '+item.source).toLowerCase().includes(query));
+ box.replaceChildren();
+ if(!filtered.length){
+  const empty=document.createElement('div'); empty.className='news-empty';
+  empty.textContent='No matching headlines in this feed. Try another category or search term.';
+  box.append(empty); return;
+ }
+ filtered.slice(0,40).forEach(item=>{
+  const row=document.createElement('article'); row.className='news-item';
+  const icon=document.createElement('div'); icon.className='news-item-icon'; icon.textContent='↗';
+  const content=document.createElement('div');
+  const link=document.createElement('a'); link.className='news-item-title'; link.href=item.link;
+  link.target='_blank'; link.rel='noopener noreferrer'; link.textContent=item.title;
+  const meta=document.createElement('div'); meta.className='news-item-meta';
+  const source=document.createElement('span'); source.className='news-source'; source.textContent=item.source || 'Publisher';
+  const date=document.createElement('span'); date.textContent=newsDate(item.date);
+  meta.append(source,date);
+  const ai=document.createElement('button'); ai.type='button'; ai.className='aibtn'; ai.textContent='✦ Explain'; ai.addEventListener('click',()=>{if(window.askNews)askNews(item.title)}); meta.append(ai); content.append(link,meta); row.append(icon,content); box.append(row);
+ });
+}
+async function fetchGoogleNews(query){
+ const feedUrl=`https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-US&gl=US&ceid=US:en`;
+  let xmlText='';
+ for(const u of ['https://api.allorigins.win/raw?url='+encodeURIComponent(feedUrl),'https://proxy.cors.dev/'+feedUrl]){
+  try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const t=await r.text();if(t.includes('<item')){xmlText=t;break}}catch(_){}
+ }
+ if(!xmlText) throw new Error('Google News proxy unavailable');
+ const doc=new DOMParser().parseFromString(xmlText,'application/xml');
+ if(doc.querySelector('parsererror')) throw new Error('Google News RSS parse failed');
+ return [...doc.querySelectorAll('item')].map(node=>({
+  title:node.querySelector('title')?.textContent?.trim()||'Untitled headline',
+  link:node.querySelector('link')?.textContent?.trim()||'',
+  date:node.querySelector('pubDate')?.textContent?.trim()||'',
+  source:node.querySelector('source')?.textContent?.trim()||'Google News'
+ })).filter(x=>x.link&&/^https?:\/\//i.test(x.link));
+}
+async function fetchGdeltNews(query){
+ const terms=query.replace(/\bOR\b/g,' ').replace(/[()"]/g,' ').replace(/\s+/g,' ').trim();
+ const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(terms+' sourcelang:english')+'&mode=ArtList&format=json&maxrecords=20&sort=DateDesc';
+ const response=await fetch(url,{cache:'no-store'});
+ if(!response.ok) throw new Error('GDELT returned '+response.status);
+ const data=await response.json();
+ return (data.articles||[]).map(a=>({
+  title:a.title||'Untitled headline',link:a.url||'',date:(a.seendate||'').replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,'$1-$2-$3T$4:$5:$6Z'),
+  source:a.domain||'GDELT'
+ })).filter(x=>x.link&&/^https?:\/\//i.test(x.link));
+}
+async function loadNews(){
+ const button=document.getElementById('newsRefresh');
+ button.disabled=true; button.textContent='Loading…';
+ setNewsStatus('Checking primary public news feed…');
+ const query=newsTopics[activeNewsTopic];
+ try{
+  let entries, provider='Google News RSS';
+  try{entries=await fetchGoogleNews(query);if(!entries.length)throw new Error('No Google News items');}
+  catch(primaryError){
+   setNewsStatus('Primary feed unavailable · trying GDELT fallback…');
+   entries=await fetchGdeltNews(query);provider='GDELT fallback';
+  }
+  if(!entries.length)throw new Error('No headlines returned');
+  allNewsItems=entries; renderNews(allNewsItems); if(window.onNews)onNews();
+  setNewsStatus(`${provider} · ${entries.length} headlines · refreshed ${newsDate(new Date().toISOString())}`);
+ }catch(error){
+  setNewsStatus('Both public news sources are temporarily unavailable. Try Refresh later.',false);
+  const box=document.getElementById('newsFeed');box.replaceChildren();
+  const msg=document.createElement('div');msg.className='news-empty';
+  msg.textContent='Google News RSS and GDELT did not return headlines. This can happen during provider outages, rate limits or browser network restrictions. No sample headlines are presented as live news.';
+  box.append(msg);
+ }finally{button.disabled=false;button.textContent='↻ Refresh';}
+}
+document.getElementById('newsRefresh').addEventListener('click',loadNews);
+document.getElementById('newsSearch').addEventListener('input',()=>renderNews(allNewsItems));
+document.querySelectorAll('.news-filter').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('.news-filter').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active'); activeNewsTopic=button.dataset.topic; loadNews();
+ });
+});
+loadNews();
+newsTimer=setInterval(loadNews,60*1000);
+
+
+/* ===== STEP 6 — premium motion layer: reveal on scroll (up and down), scrollspy, progress, live widgets ===== */
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,hasIO='IntersectionObserver' in window;
+$$('.card,.bottomline').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',el.classList.contains('metric')?i*.08+'s':'0s')});
+function startReveal(){
+ if(!hasIO||reduce){$$('.rv').forEach(e=>e.classList.add('in'));return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)e.target.classList.add('in');
+  else{e.target.classList.remove('in');e.target.classList.toggle('up',e.boundingClientRect.top<0)}
+ }),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ $$('.rv').forEach(e=>io.observe(e));
+}
+// scroll progress bar
+const pg=$('#progress');let tk=0;
+addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement;pg.style.transform='scaleX('+(h.scrollTop/((h.scrollHeight-h.clientHeight)||1))+')'})},{passive:true});
+// cursor spotlight on cards
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
+// news: stagger rows in, flag genuinely new headlines on refresh
+const seen=new Set(),nf=$('#newsFeed');
+if(nf)new MutationObserver(()=>{const rows=$$('#newsFeed .news-item');if(!rows.length)return;
+ const cur=rows.map(r=>r.querySelector('a')&&r.querySelector('a').href),overlap=cur.some(h=>seen.has(h));
+ rows.forEach((r,i)=>{r.style.setProperty('--i',i);if(overlap&&!seen.has(cur[i]))r.classList.add('fresh')});
+ cur.forEach(h=>seen.add(h))}).observe(nf,{childList:true});
+// intro, then orchestrated entrance
+function go(){if(document.body.classList.contains('ready'))return;document.body.classList.add('ready');const i=$('#intro');i&&i.classList.add('done');startReveal();setTimeout(()=>i&&i.remove(),1000)}
+setTimeout(go,reduce?0:1300);
+})();
+
+(function(){const $=s=>document.querySelector(s);const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// classic: typewriter headline subtitle
+const wp=$('.welcome p');if(wp&&!reduce){const full=wp.textContent;wp.textContent='';wp.classList.add('tw');let i=0;setTimeout(function t(){wp.textContent=full.slice(0,++i);i<full.length?setTimeout(t,22):wp.classList.remove('tw')},1900)}
+// classic: button ripple
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(s);setTimeout(()=>s.remove(),650)});
+})();
+/* ===== STEP 9 — separate pages + AI on every page ===== */
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(g,c,t)=>{const e=document.createElement(g);if(c)e.className=c;if(t!=null)e.textContent=t;return e};
+const J=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);return r.json()};
+const PK='Asia/Karachi',pkt=(t,d)=>new Intl.DateTimeFormat('en-US',Object.assign({timeZone:PK,hour:'2-digit',minute:'2-digit',hour12:true},d?{weekday:'short',month:'short',day:'numeric'}:{})).format(new Date(t))+' PKT';
+const pkd=t=>new Intl.DateTimeFormat('en-CA',{timeZone:PK}).format(new Date(t));
+const nowStr=()=>new Intl.DateTimeFormat('en-GB',{timeZone:PK,dateStyle:'full',timeStyle:'short'}).format(new Date())+' PKT (UTC+5)';
+const news=()=>(typeof allNewsItems!=='undefined'?allNewsItems:[]);
+const AIS={};let EV=[],evErr=false,HOL={today:[],tomorrow:[]},holErr=false;
+function sess(){const n=new Date(),h=n.getUTCHours()+n.getUTCMinutes()/60,d=n.getUTCDay(),closed=d===6||(d===5&&h>=22)||(d===0&&h<22);
+ const open=[['Sydney',22,7],['Tokyo',0,9],['London',8,17],['New York',13,22]].filter(x=>x[1]<x[2]?h>=x[1]&&h<x[2]:h>=x[1]||h<x[2]).map(x=>x[0]);
+ return closed?'Weekend · closed':(open.join(' + ')||'Quiet hours')}
+const chips=(box,arr,cur,fn)=>{box.replaceChildren();arr.forEach(([v,l])=>{const b=el('button','news-filter'+(v===cur?' active':''),l);b.type='button';b.dataset.v=v;box.append(b)});box.onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;[...box.children].forEach(c=>c.classList.toggle('active',c===e.target));fn(v)}};
+{const h=+new Intl.DateTimeFormat('en-US',{timeZone:PK,hour:'numeric',hour12:false}).format(new Date())%24;$('.welcome h1').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+'. Stay ahead of the move.'}
+
+/* ---- pages: one thing per screen ---- */
+const VIEWS={overview:'Overview',news:'Live News',social:'Social Pulse',calendar:'Economic Calendar'};
+function show(n,push){if(!VIEWS[n])n='overview';
+ $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+n));
+ $$('.nav').forEach(a=>a.classList.toggle('active',a.dataset.view===n));
+ $('.crumb b').textContent=VIEWS[n];$('#sidebar').classList.remove('open');scrollTo(0,0);
+ if(push!==false){try{history.replaceState(null,'','#'+n)}catch(_){}}
+ if(n==='social')socialOpen()}
+$$('.nav').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.view)}));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+
+/* ---- AI: Google Gemini (+ Google Search). Server key first, else a key saved in this browser ---- */
+const SYS='You are FORE_XAU AI, a friendly market-news explainer for a beginner forex trader based in Pakistan.\n- Reply in the same language and script the user writes in (Roman Urdu, Urdu, Hindi or English). Use simple words and explain jargon in brackets.\n- For anything time-sensitive (bank holidays, market mood, today\'s moves, stocks, news, what someone just said) use Google Search and the CONTEXT below. If you cannot verify something, say so plainly.\n- Never promise outcomes and never give buy/sell signals. For support/resistance or stock leaders give approximate, source-based levels and say "verify on your own chart". For 5-10 year questions give scenarios and main drivers, not predictions.\n- Be concise (under about 220 words unless asked), use short bullets, and end with: Educational only, not financial advice.';
+const KEYS='fx_gemini_keys',MODE='fx_ai_mode',GBASE='https://generativelanguage.googleapis.com/v1beta/';
+const cleanKeys=t=>[...new Set(String(t||'').split(/[\s,;]+/).map(x=>{x=x.replace(/^["'`\[(]+|["'`\])]+$/g,'');if(x.includes('='))x=x.split('=').pop();return x.replace(/^["'`]+|["'`]+$/g,'')}).filter(x=>x.length>=20))];
+const getKeys=()=>{try{return cleanKeys(localStorage.getItem(KEYS))}catch(_){return[]}};
+const getMode=()=>{try{return localStorage.getItem(MODE)==='smart'?'smart':'fast'}catch(_){return'fast'}};
+const NETMSG='Google tak connection nahi ban raha. Internet / VPN / firewall check karein, aur browser ka ad-blocker band karke dekhein.';
+function friendly(st,rs,msg){msg=String(msg||'');const m=msg.toLowerCase();let t,fix=false;
+ if(rs==='API_KEY_INVALID'||m.includes('api key not valid')||m.includes('api key expired')||m.includes('api_key_invalid')){fix=true;t='Google kehta hai ye key valid nahi hai. Aam wajah: key adhoori copy hui ya aage-peeche space/quote aa gaya; key delete ya disable ho gayi (khaas kar agar kisi ko bheji ya online upload ki thi); ya koi aur cheez paste ho gayi (Gemini Pro / AI Pro subscription ki key nahi hoti). Fix: aistudio.google.com/app/apikey par nayi key banayein aur dobara paste karein.'}
+ else if(m.includes('not available in your country')||m.includes('free tier is not available')||(st===400&&rs==='FAILED_PRECONDITION')){fix=true;t='Google kehta hai aapke mulk me Gemini ka free plan available nahi. AI Studio me billing / prepaid credits set karne se chalega (paid plan).'}
+ else if(m.includes('referer')||m.includes('referrer')||m.includes('ip address restriction')||m.includes('are blocked')){fix=true;t='Is key par restriction lagi hai (website ya IP restriction), isliye yahan nahi chal rahi. AI Studio me nayi key banayein jis par koi restriction na ho.'}
+ else if(st===401||st===403||rs==='PERMISSION_DENIED'){fix=true;t='Is key ko permission nahi mili (key restricted hai ya uske project me Gemini API band hai). AI Studio se nayi key banayein.'}
+ else if(st===429||rs==='RESOURCE_EXHAUSTED'){t=m.includes('limit: 0')?'Is key par ye model free me available nahi (Pro aksar paid hota hai). Fast mode chunein ya paid plan lagayein.':'Free limit khatam ho gayi (bohot tez ya zyada sawal). 1 minute ruk kar dobara try karein, ya doosri key add karein.'}
+ else if(st===404){t='Ye model aapki key par nahi mila.'}
+ else if(st>=500){t='Google ka server abhi busy hai. Thori der baad dobara try karein.'}
+ else t='Google ne ye jawab diya.';
+ return{text:t+(msg?' (Google: '+msg.slice(0,170)+')':''),keyIssue:fix}}
+async function gcall(path,key,body){
+ let r;try{r=await fetch(GBASE+path,{method:body?'POST':'GET',headers:Object.assign({'x-goog-api-key':key},body?{'content-type':'application/json'}:{}),body:body?JSON.stringify(body):undefined})}catch(e){throw{net:true}}
+ let j={};try{j=await r.json()}catch(_){}
+ if(!r.ok){const er=j.error||{},rs=(er.details||[]).map(d=>d.reason).find(Boolean)||er.status;throw{st:r.status,rs,msg:er.message||('HTTP '+r.status)}}
+ return j}
+const MC={};
+async function listAll(k){const c=MC[k];if(c&&Date.now()-c.t<36e5)return c.all;
+ const j=await gcall('models?pageSize=200',k),all=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/',''));MC[k]={t:Date.now(),all};return all}
+function pick(all,mode){const bad=/(lite|image|tts|live|audio|embed|vision|robotics|computer|customtools|thinking|exp|nano|banana|omni|gemma|learnlm|aqa|imagen|veo)/;
+ const c=all.filter(n=>!bad.test(n)).map(n=>{const m=n.match(/^gemini-(\d+(?:\.\d+)?)-(flash|pro)(.*)$/);return m&&{n,v:+m[1],k:m[2],pre:/preview/.test(m[3])?1:0,dt:/-\d{3}\b|\d{2}-\d{4}/.test(m[3])?1:0}}).filter(Boolean);
+ const r=k=>c.filter(x=>x.k===k).sort((a,b)=>b.v-a.v||a.pre-b.pre||a.dt-b.dt).map(x=>x.n).slice(0,3);
+ const al=k=>all.includes('gemini-'+k+'-latest')?['gemini-'+k+'-latest']:[];
+ return[...new Set(mode==='smart'?[...r('pro'),...al('pro'),...r('flash'),...al('flash')]:[...r('flash'),...al('flash')])].slice(0,5)}
+async function gemini(keys,p,mode){
+ const body=t=>Object.assign({systemInstruction:{parts:[{text:SYS+'\n\nCONTEXT:\n'+String(p.context||'').slice(0,12000)}]},contents:p.messages.slice(-10).map(m=>({role:m.role==='user'?'user':'model',parts:[{text:String(m.content).slice(0,2000)}]})),generationConfig:{temperature:.4,maxOutputTokens:6000}},t?{tools:[{google_search:{}}]}:{});
+ let last={text:'AI ne jawab nahi diya. Dobara try karein.',keyIssue:false};
+ keyloop:for(const k of keys){
+  let ms;try{ms=pick(await listAll(k),mode)}catch(e){if(e.net){last={text:NETMSG};break keyloop}last=friendly(e.st,e.rs,e.msg);continue}
+  if(!ms.length){last={text:'Is key par koi Gemini chat model nahi mila.',keyIssue:true};continue}
+  for(const m of ms){for(const t of [true,false]){
+   try{const j=await gcall('models/'+m+':generateContent',k,body(t)),c=j.candidates&&j.candidates[0],tx=((c&&c.content&&c.content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||'').join('').trim();
+    if(tx)return{text:tx,model:m,sources:((c.groundingMetadata&&c.groundingMetadata.groundingChunks)||[]).map(g=>g.web).filter(Boolean).slice(0,5)};
+    last={text:'AI ne khali jawab diya (shayad safety filter). Sawal thoda badal kar poochein.'}
+   }catch(e){
+    if(e.net){last={text:NETMSG};break keyloop}
+    last=friendly(e.st,e.rs,e.msg);
+    if(last.keyIssue&&e.st!==429)continue keyloop
+   }}}}
+ return{error:last.text,keyIssue:!!last.keyIssue}}
+async function callAI(p){
+ const mode=getMode();
+ const k=getKeys();return k.length?gemini(k,p,mode):{error:'NO_KEY'}}
+async function status(){let m='none';
+ if(getKeys().length)m='browser';
+ $$('.ai-st').forEach(x=>{x.className='ai-st'+(m!=='none'?' ok':'');x.replaceChildren(el('i'),document.createTextNode(m==='server'?'AI ready (server)':m==='browser'?'AI ready (this browser)':'AI not connected'))});
+ $('#aiBoxTxt').textContent=m==='none'?'Static GitHub Pages par AI chalane ke liye visitor ko apni Gemini API key connect karni hogi.':'AI connected in this browser.';
+ const b=$('#aiKeyBtn');b.textContent=m==='browser'?'Change / test key ↗':'Connect AI ↗';b.disabled=false;b.classList.toggle('pulse',m==='none')}
+
+/* ---- key popup (step-by-step, with a live checklist) ---- */
+const kb=$('#keybox'),kbi=$('#kbInput');
+new MutationObserver(()=>{const m=$('#kbMsg');if(m.textContent)m.scrollIntoView({block:'nearest',behavior:'smooth'})}).observe($('#kbMsg'),{childList:true,subtree:true,characterData:true});
+const setSpeed=m=>$$('#kbSpeed button').forEach(b=>b.classList.toggle('active',b.dataset.m===m));
+const openKey=()=>{kb.hidden=false;kbi.value=getKeys().join(', ');$('#kbSteps').replaceChildren();$('#kbMsg').textContent='';$('#kbMsg').className='';setSpeed(getMode());setTimeout(()=>kbi.focus(),350)};
+const closeKey=()=>{kb.hidden=true};
+$('#aiKeyBtn').onclick=openKey;$('#kbClose').onclick=closeKey;$('#kbClose2').onclick=closeKey;
+kb.addEventListener('click',e=>{if(e.target===kb)closeKey()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!kb.hidden)closeKey()});
+$('#kbSpeed').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem(MODE,b.dataset.m)}catch(_){}setSpeed(b.dataset.m)};
+$('#kbShow').onclick=()=>{const s=kbi.type==='password';kbi.type=s?'text':'password';$('#kbShow').textContent=s?'Hide':'Show'};
+$('#kbPaste').onclick=async()=>{try{kbi.value=await navigator.clipboard.readText()}catch(_){$('#kbMsg').className='';$('#kbMsg').textContent='Browser ne Paste button block kiya — upar box par click karke Ctrl+V dabayein.'}};
+$('#kbDel').onclick=()=>{try{localStorage.removeItem(KEYS)}catch(_){}kbi.value='';$('#kbSteps').replaceChildren();$('#kbMsg').className='';$('#kbMsg').textContent='Key is browser se hata di gayi.';status()};
+$('#kbSave').onclick=async()=>{const keys=cleanKeys(kbi.value),box=$('#kbSteps'),msg=$('#kbMsg'),btn=$('#kbSave'),mode=getMode();box.replaceChildren();msg.className='';msg.textContent='';
+ if(!keys.length){msg.textContent='Pehle upar apni key paste karein (wo lambi cheez jo AIza se shuru hoti hai).';return}
+ btn.disabled=true;
+ const step=t=>{const r=el('div','ks run');r.append(el('i','','…'),el('span','',t));box.append(r);r.scrollIntoView({block:'nearest',behavior:'smooth'});return(ok,txt)=>{r.className='ks '+(ok?'ok':ok===null?'warn':'bad');r.firstChild.textContent=ok?'✓':ok===null?'!':'✗';if(txt)r.lastChild.textContent=txt;r.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+ const s1=step('Key ka format');const odd=keys.filter(k=>!/^AIza[\w-]{30,}$/.test(k));
+ s1(odd.length?null:true,odd.length?'Gemini key aam taur par "AIza" se shuru hoti hai. Aapki key alag dikhti hai — phir bhi Google se check karte hain…':'Format theek lagta hai ('+keys.length+(keys.length>1?' keys':' key')+')');
+ const s2=step('Google se connection aur key valid hai?');let good=null,fail=null;
+ for(const k of keys){try{good=await listAll(k);break}catch(e){fail=e;if(e.net)break}}
+ if(!good){const f=fail&&fail.net?{text:NETMSG}:friendly(fail.st,fail.rs,fail.msg);s2(false,f.text);msg.textContent='Key save nahi hui. Upar likhi wajah theek karke dobara try karein.';btn.disabled=false;return}
+ s2(true,'Google se connection OK — key valid hai');
+ try{localStorage.setItem(KEYS,keys.join(','))}catch(_){msg.textContent='Browser ne key save karne se roka. .env file use karein.';btn.disabled=false;return}
+ const s3=step('AI model dhoondna'),ms=pick(good,mode);
+ if(!ms.length){s3(false,'Is key par koi Gemini chat model nahi mila.');btn.disabled=false;status();return}
+ s3(true,'Model mila: '+ms[0]+(ms.length>1?'  (backup: '+ms.slice(1,3).join(', ')+')':''));
+ const s4=step('Test sawal bhej rahe hain…'),r=await gemini(keys,{messages:[{role:'user',content:'Reply with the single word: ready'}],context:''},mode);
+ status();
+ if(!r.text){s4(false,r.error);msg.textContent='Key valid hai aur save ho gayi, lekin test jawab nahi aaya. Upar wajah dekhein (aksar limit ya Pro ka paid hona).';btn.disabled=false;return}
+ s4(true,'Jawab aaya ('+r.model+')');msg.className='good';msg.textContent='✓ AI connect ho gaya. Window band karein aur kisi bhi page par sawal poochein.';btn.disabled=false};
+
+/* ---- text size buttons ---- */
+const ZK='fx_zoom';let zoom=1;try{zoom=+localStorage.getItem(ZK)||1}catch(_){}
+const setZ=v=>{zoom=Math.min(1.5,Math.max(.85,Math.round(v*100)/100));document.body.style.zoom=zoom;document.documentElement.style.setProperty('--z',zoom);try{localStorage.setItem(ZK,zoom)}catch(_){}$('#zVal').textContent=Math.round(zoom*100)+'%'};
+$('#zMinus').onclick=()=>setZ(zoom-.1);$('#zPlus').onclick=()=>setZ(zoom+.1);setZ(zoom);
+
+/* ---- chat component (used on every page) ---- */
+const dots=()=>{const d=el('span','dots');d.append(el('span'),el('span'),el('span'));return d};
+function md(t){const f=document.createDocumentFragment();let ul=null;
+ const inl=(p,s)=>s.split(/(\*\*[^*]+\*\*)/).forEach(x=>{if(/^\*\*[^*]+\*\*$/.test(x))p.append(el('b','',x.slice(2,-2)));else if(x)p.append(document.createTextNode(x.replace(/\*/g,'')))});
+ t.split('\n').forEach(l=>{l=l.trimEnd();const b=l.match(/^\s*[*\-•]\s+(.*)/);
+  if(b){if(!ul){ul=el('ul');f.append(ul)}const li=el('li');inl(li,b[1]);ul.append(li)}
+  else{ul=null;if(l.trim()){const p=el('p');inl(p,l.replace(/^#+\s*/,''));f.append(p)}}});
+ return f}
+function mountAI(host,cfg){
+ host.innerHTML='<div class="ai-head"><div><h2>✦ Ask AI</h2><div class="small"></div></div><span class="ai-st"><i></i>AI not connected</span></div><div class="ai-chips"></div><div class="ai-log"></div><div class="ai-form"><textarea rows="1" placeholder="Type your question… (Roman Urdu, Urdu, Hindi or English)" aria-label="Ask AI"></textarea><button type="button">Ask ➤</button></div><div class="ai-foot">AI can make mistakes and may use Google Search results. Educational only, not financial advice — verify important facts yourself.</div>';
+ const log=host.querySelector('.ai-log'),ta=host.querySelector('textarea'),btn=host.querySelector('.ai-form button'),hist=[];
+ host.querySelector('.ai-head .small').textContent=cfg.sub;
+ cfg.chips.forEach(q=>{const b=el('button','',q);b.type='button';b.onclick=()=>ask(q);host.querySelector('.ai-chips').append(b)});
+ const add=(c,n)=>{const m=el('div','msg '+c);m.append(n);log.append(m);log.scrollTop=log.scrollHeight;return m};
+ add('b',document.createTextNode(cfg.hello));
+ async function ask(q){q=String(q||ta.value).trim();if(!q||btn.disabled)return;ta.value='';ta.style.height='';
+  add('u',document.createTextNode(q));hist.push({role:'user',content:q});const w=add('b',dots());btn.disabled=true;
+  let r;try{r=await callAI({messages:hist.slice(-8),context:cfg.ctx(),page:cfg.page})}catch(e){r={error:'Something went wrong.'}}
+  w.replaceChildren();
+  if(r.text){w.append(md(r.text));
+   if(r.sources&&r.sources.length){const s=el('div','src','Sources: ');r.sources.forEach(x=>{if(!/^https?:\/\//i.test(x.uri||''))return;const a=el('a','',x.title||'source');a.href=x.uri;a.target='_blank';a.rel='noopener noreferrer';s.append(a)});if(s.children.length)w.append(s)}
+   if(r.model)w.append(el('div','mdl','Model: '+r.model));hist.push({role:'model',content:r.text})}
+  else if(r.error==='NO_KEY'){hist.pop();w.append(document.createTextNode('AI abhi connect nahi hai. Neeche button dabayein — free Google key 1 minute me lag jati hai, phir main har sawal ka jawab dunga.'),el('br'));const b=el('button','pillbtn','Connect AI ↗');b.type='button';b.style.marginTop='8px';b.onclick=openKey;w.append(b)}
+  else{hist.pop();w.append(document.createTextNode(r.error));if(r.keyIssue){w.append(el('br'));const b=el('button','pillbtn','Fix AI key ↗');b.type='button';b.style.marginTop='8px';b.onclick=openKey;w.append(b)}}
+  btn.disabled=false;log.scrollTop=log.scrollHeight}
+ btn.onclick=()=>ask();
+ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+ ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,110)+'px'});
+ return ask}
+
+/* ---- context the AI receives on each page ---- */
+const evLine=e=>pkt(e.t,1)+' | '+(e.country||'')+' | '+(e.impact||'')+' | '+(e.title||'')+(e.forecast?' | forecast '+e.forecast:'')+(e.previous?' | previous '+e.previous:'');
+const holTxt=()=>holErr?'Public/bank holidays: data not loaded (use Google Search).':'Public/bank holidays — today: '+(HOL.today.map(h=>h.c+' '+h.n).join('; ')||'none')+'; tomorrow: '+(HOL.tomorrow.map(h=>h.c+' '+h.n).join('; ')||'none')+' (countries checked: US, UK, Japan, Germany, Switzerland, Canada, Australia, New Zealand, Pakistan)';
+const base=()=>'Current time: '+nowStr()+'\nForex sessions now (approx): '+sess()+'\n'+holTxt();
+const hline=n=>'- '+n.title+' ('+(n.source||'')+', '+newsDate(n.date)+')';
+const CTX={
+ overview:()=>base()+'\nHigh-impact events in the next 48h:\n'+(EV.filter(e=>e.impact==='High'&&e.t>Date.now()-36e5&&e.t<Date.now()+1728e5).map(evLine).join('\n')||'(none / calendar not loaded)')+'\nTop headlines:\n'+news().slice(0,10).map(hline).join('\n'),
+ news:()=>base()+'\nThe user is on the Live News page (topic: '+activeNewsTopic+'). Headlines on screen:\n'+news().slice(0,30).map(hline).join('\n'),
+ social:()=>base()+'\nThe user is on the Social Pulse (X) page, topic: '+cat+', accounts: '+CATS[cat].map(u=>'@'+u).join(', ')+'.'+(xposts.length?'\nLatest posts:\n'+xposts.join('\n'):'\nUse Google Search to find what these accounts or people said recently and say how fresh the information is.'),
+ calendar:()=>base()+'\nThe user is on the Economic Calendar page. This week (PKT):\n'+(EV.slice(0,80).map(evLine).join('\n')||'(calendar not loaded — use Google Search)')
+};
+
+/* ---- economic calendar ---- */
+let imp='High';const FF='https://nfs.faireconomy.media/ff_calendar_thisweek.json';
+chips($('#calImp'),[['High','High impact'],['Medium','Medium'],['Low','Low'],['Holiday','Bank holidays'],['All','All']],imp,v=>{imp=v;drawCal()});
+async function getCal(){for(const u of [FF,'https://api.allorigins.win/raw?url='+encodeURIComponent(FF)]){try{const j=await J(u),a=Array.isArray(j)?j:j.events;if(a&&a.length)return a}catch(_){}}throw new Error('no calendar')}
+async function loadCal(){try{EV=(await getCal()).map(e=>Object.assign({},e,{t:Date.parse(e.date)})).filter(e=>!isNaN(e.t));evErr=false;drawCal()}
+ catch(_){evErr=true;$('#calBox').replaceChildren(el('div','news-empty','The calendar could not be loaded right now. Your browser may block the free feed when index.html is opened directly — run START.bat, or press “Open on Forex Factory”. You can also ask the AI for today’s events.'))}ov()}
+function drawCal(){const b=$('#calBox'),now=Date.now(),L=EV.filter(e=>imp==='All'||e.impact===imp).sort((a,c)=>a.t-c.t);b.replaceChildren();
+ if(!L.length){b.append(el('div','news-empty','No events for this filter this week.'));return}
+ let day='';
+ L.forEach(e=>{const d=new Intl.DateTimeFormat('en-US',{timeZone:PK,weekday:'long',month:'short',day:'numeric'}).format(e.t);if(d!==day){day=d;b.append(el('div','calday',d))}
+  const hol=e.impact==='Holiday',r=el('div','ev'+(e.t<now?' past':'')),c=el('div'),s=el('small','',hol?'Bank / public holiday — liquidity is often thinner':'Fcst '+(e.forecast||'–')+' · Prev '+(e.previous||'–'));
+  c.append(el('i','imp '+e.impact),el('span','',e.title||''),s);
+  if(!hol&&e.t>now&&e.t-now<864e5){const k=el('span','cd');k.dataset.t=e.t;s.append(' · ',k)}
+  const x=el('button','aibtn','✦ Explain');x.type='button';
+  x.onclick=()=>{AIS.calendar(hol?'Explain what this bank holiday means for forex and gold liquidity: '+e.country+' '+e.title+' on '+pkt(e.t,1)+'.':'Explain this event for a beginner and tell me how it can affect the US dollar and gold: '+e.country+' '+e.title+' (impact '+e.impact+', forecast '+(e.forecast||'n/a')+', previous '+(e.previous||'n/a')+', time '+pkt(e.t,1)+').');$('#ai-calendar').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  c.append(x);r.append(el('div','',hol?'All day':pkt(e.t).replace(' PKT','')),el('b','',e.country||''),c);b.append(r)})}
+setInterval(()=>$$('#calBox .cd').forEach(n=>{const s=Math.max(0,(n.dataset.t-Date.now())/1e3|0);n.textContent='in '+Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s'}),1000);
+
+/* ---- bank / public holidays (Nager.Date, no key) ---- */
+const CC={US:['United States','America/New_York'],GB:['United Kingdom','Europe/London'],JP:['Japan','Asia/Tokyo'],DE:['Germany','Europe/Berlin'],CH:['Switzerland','Europe/Zurich'],CA:['Canada','America/Toronto'],AU:['Australia','Australia/Sydney'],NZ:['New Zealand','Pacific/Auckland'],PK:['Pakistan','Asia/Karachi']};
+const ld=(cc,o)=>new Intl.DateTimeFormat('en-CA',{timeZone:CC[cc][1]}).format(Date.now()+o*864e5);
+let toastedHol=false;
+async function loadHol(){let ok=0;const all={today:[],tomorrow:[]};
+ await Promise.all(Object.keys(CC).map(async cc=>{const yrs=[...new Set([0,1].map(o=>ld(cc,o).slice(0,4)))];let list=[];
+  try{for(const y of yrs)list=list.concat(await J('https://date.nager.at/api/v3/PublicHolidays/'+y+'/'+cc));ok++}catch(_){return}
+  [['today',0],['tomorrow',1]].forEach(([k,o])=>{const d=ld(cc,o);list.filter(h=>h.date===d&&(!h.types||h.types.some(t=>/Public|Bank/.test(t)))).forEach(h=>all[k].push({c:cc,n:h.name||h.localName}))})}));
+ holErr=ok===0;HOL=all;ov();
+ if(!holErr&&all.tomorrow.length&&!toastedHol){toastedHol=true;toast('Heads-up: tomorrow is a public holiday in '+[...new Set(all.tomorrow.map(h=>h.c))].join(', '))}}
+
+/* ---- overview ---- */
+function tick(){const mf=$('#mfEvent'),t=+mf.dataset.t;if(!t)return;const s=Math.max(0,(t-Date.now())/1e3|0);mf.textContent='in '+Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s'}
+setInterval(tick,1000);
+function ov(){const now=Date.now(),next=EV.filter(e=>e.impact==='High'&&e.t>now).sort((a,c)=>a.t-c.t)[0],mv=$('#mvEvent'),mf=$('#mfEvent');
+ if(next){mv.textContent=(next.country?next.country+' · ':'')+next.title;mf.dataset.t=next.t;tick()}
+ else{delete mf.dataset.t;mv.textContent=EV.length?'None left this week':'Not loaded';mf.textContent=EV.length?'No more high-impact events in this week’s calendar':(evErr?'Open Economic Calendar or ask the AI':'Loading calendar…')}
+ const uc=a=>[...new Set(a.map(h=>h.c))].join(', ');
+ $('#mvHol').textContent=holErr?'Not loaded':'Tomorrow: '+(HOL.tomorrow.length?uc(HOL.tomorrow):'none');
+ $('#mfHol').textContent=holErr?'Ask the AI: “Kal bank holiday hai?”':'Today: '+(HOL.today.length?uc(HOL.today):'none')+' · US UK JP DE CH CA AU NZ PK';
+ $('#mvSess').textContent=sess();
+ const H=$('#ovHeads');H.replaceChildren();const row=(i,t,s)=>{const r=el('div','hu'),d=el('div');d.append(document.createTextNode(t));if(s)d.append(el('small','',s));r.append(el('i','',i),d);H.append(r)};
+ const hs=a=>a.map(h=>h.c+' — '+h.n).join(' · ');
+ row('🏦','Tomorrow: '+(holErr?'holiday data not loaded':HOL.tomorrow.length?hs(HOL.tomorrow):'no public holiday in the major forex countries'),'Today: '+(holErr?'—':HOL.today.length?hs(HOL.today):'none')+'. Holidays usually mean thinner liquidity.');
+ const td=EV.filter(e=>e.impact==='High'&&pkd(e.t)===pkd(now));
+ row('📅',td.length?'High-impact today: '+td.slice(0,4).map(e=>pkt(e.t).replace(' PKT','')+' '+e.country+' '+e.title).join(' · '):(EV.length?'No high-impact events today.':'Calendar not loaded yet.'),'Times are Pakistan time.');
+ row('🕒','Sessions now: '+sess(),'Approximate — not a broker schedule.');
+ const N=$('#ovNews');N.replaceChildren();news().slice(0,6).forEach(n=>{const a=el('a','',n.title);a.href=n.link;a.target='_blank';a.rel='noopener noreferrer';a.append(el('small','',(n.source||'')+' · '+newsDate(n.date)));N.append(a)});
+ if(!N.children.length)N.append(el('div','news-empty','Headlines are loading…'))}
+window.onNews=ov;setInterval(ov,30000);
+
+/* ---- social pulse (X) ---- */
+const CATS={all:['LiveSquawk','DeItaone','federalreserve','realDonaldTrump'],forex:['LiveSquawk','DeItaone','FXStreetNews'],gold:['KitcoNewsNOW','LiveSquawk'],fed:['federalreserve','NickTimiraos','USTreasury'],stocks:['CNBC','MarketWatch','zerohedge'],trump:['realDonaldTrump','WhiteHouse']};
+const CN=[['all','All markets'],['forex','Forex'],['gold','Gold'],['fed','Fed & macro'],['stocks','US stocks'],['trump','Trump']];
+let cat='all',xmode='cols',sInit=false,xfirst=true;const xl=$('#xLive'),xseen=new Set(),xposts=[];
+function widgets(cb){if(window.twttr&&twttr.widgets)return cb();
+ if(!$('#twjs')){const s=document.createElement('script');s.id='twjs';s.src='https://platform.twitter.com/widgets.js';s.async=true;s.onerror=()=>{$('#xStatus').textContent='X widgets could not load (check your internet connection or ad-blocker).'};document.head.append(s)}
+ let n=0;const w=setInterval(()=>{if(window.twttr&&twttr.widgets){clearInterval(w);cb()}else if(++n>40)clearInterval(w)},300)}
+function cols(){const box=$('#xCols');box.replaceChildren();
+ CATS[cat].forEach(u=>{const c=el('div','xcol'),a=el('a','twitter-timeline','Posts by @'+u);c.append(el('h4','','@'+u));a.href='https://twitter.com/'+u;a.dataset.theme='dark';a.dataset.height='680';a.dataset.chrome='noheader nofooter transparent';c.append(a);box.append(c)});
+ $('#xStatus').textContent='Official X timelines: '+CATS[cat].map(u=>'@'+u).join(', ');widgets(()=>twttr.widgets.load(box))}
+function setMode(m){xmode=m;$('#xCols').hidden=m!=='cols';xl.hidden=m!=='live';[...$('#xMode').children].forEach(c=>c.classList.toggle('active',c.dataset.v===m))}
+chips($('#xCats'),CN,cat,k=>{cat=k;xl.replaceChildren();xseen.clear();xposts.length=0;xfirst=true;cols();pollX()});
+chips($('#xMode'),[['cols','Timelines'],['live','Live feed (API)']],xmode,setMode);
+$('#xRefresh').onclick=()=>{cols();pollX()};
+const xnote=t=>xl.replaceChildren(el('div','news-empty',t));
+async function pollX(){if(document.hidden||!sInit)return;
+ try{const j=await J('./api/x?cat='+cat);
+  if(!j.configured)return xnote('Live feed needs the X API token on the server (X_BEARER_TOKEN in .env). The Timelines tab works without it.');
+  if(j.error)return xnote('X API: '+j.error);
+  xposts.splice(0,xposts.length,...j.items.slice(0,15).map(x=>'@'+x.user+': '+x.text));
+  const fr=j.items.filter(x=>!xseen.has(x.id));if(!fr.length&&!xfirst)return;if(xfirst)xl.replaceChildren();
+  fr.reverse().forEach(x=>{xseen.add(x.id);const a=el('article','xpost'+(xfirst?'':' fresh')),h=el('div');h.append(el('b','','@'+x.user),el('small','',pkt(x.time,1)));
+   const l=el('a','',x.text);l.href='https://x.com/'+x.user+'/status/'+x.id;l.target='_blank';l.rel='noopener noreferrer';a.append(h,l);xl.prepend(a);if(!xfirst)toast('New post · @'+x.user)});
+  while(xl.children.length>40)xl.lastChild.remove();if(!xl.children.length)xnote('No recent posts for this topic yet.');
+  if(xfirst){xfirst=false;setMode('live')}
+ }catch(_){xnote('The Live feed API is not available on static GitHub Pages. Use the Official X Timelines tab instead.')}}
+function socialOpen(){if(sInit)return;sInit=true;cols();pollX();setInterval(pollX,15000)}
+
+/* ---- AI on every page ---- */
+AIS.overview=mountAI($('#ai-overview'),{page:'overview',sub:'Ask anything about forex, gold, US stocks, bank holidays or today’s market mood.',hello:'Assalam-o-alaikum! Main aapka market assistant hun. Neeche se koi sawal chunein ya apna sawal type karein — forex, gold, US stocks, news ya bank holidays, kuch bhi.',chips:['Kal bank holiday hai?','Aaj market choppy hai ya calm?','Gold ka aaj ka mood kaisa hai?','Fed ka agla step kya ho sakta hai?','Aaj kaun se US stocks top par hain?','Pichle 10 saal me forex market me kya hua?','Agle 10 saal ke liye gold aur dollar ke scenarios?'],ctx:CTX.overview});
+AIS.news=mountAI($('#ai-news'),{page:'news',sub:'Ask about any headline on this page, or what the news means for gold and the dollar.',hello:'Kisi bhi headline ke saath “✦ Explain” dabayein, ya yahan apna sawal likhein. Main simple lafzon me samjhaunga.',chips:['Aaj ki sab se important headline samjhao','In headlines ka simple summary do','Kaun si news gold ko sab se zyada hila sakti hai?','Ye news USD ke liye achi hai ya buri?'],ctx:CTX.news});
+AIS.social=mountAI($('#ai-social'),{page:'social',sub:'Ask what Trump, the Fed or any market-mover said — and what it could mean.',hello:'Yahan poochein ke Trump, Fed ya koi aur kya keh raha hai. Main Google se taaza maloomat dhoondh kar batata hun.',chips:['Trump ne aaj kya kaha?','Fed ke log aaj kya keh rahe hain?','Rate cut ya inflation par latest kya chal raha hai?','US stocks ka aaj ka mood kya hai?'],ctx:CTX.social});
+AIS.calendar=mountAI($('#ai-calendar'),{page:'calendar',sub:'Ask about any event, data release or bank holiday this week.',hello:'Kisi bhi event ke saath “✦ Explain” dabayein, ya yahan poochein. Main batata hun ke wo number gold aur dollar ko kaise hila sakta hai.',chips:['Aaj ke high-impact events kaun se hain?','CPI aur NFP simple lafzon me samjhao','Is hafte kaun sa event gold ko hila sakta hai?','Kal bank holiday hai kya?'],ctx:CTX.calendar});
+window.askNews=t=>{AIS.news('Explain this headline for a beginner and tell me how it could affect gold and the US dollar: "'+t+'"');$('#ai-news').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('#moodCard').onclick=()=>{show('overview');AIS.overview('Aaj ka market mood kaisa hai? Gold, forex aur US stocks ke liye batao — calm hai ya choppy — aaj ke news aur events ke hisab se, aur kis cheez par nazar rakhni chahiye.')};
+
+/* ---- start ---- */
+status();loadCal();setInterval(loadCal,300000);loadHol();setInterval(loadHol,6*3600*1000);ov();show(location.hash.slice(1),false);
+})();
+
+</script>
+</body></html>

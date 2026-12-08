@@ -1,0 +1,1 @@
+# After AdSense approves your site, replace this comment with the exact ads.txt line shown in your AdSense account. Do not guess your publisher ID.
